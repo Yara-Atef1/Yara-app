@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 const lessons = {
@@ -118,7 +119,7 @@ const lessons = {
   }
 };
 
-export default function Lesson() {
+function LessonContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
@@ -167,5 +168,12 @@ export default function Lesson() {
         </section>
       )}
     </main>
+  );
+}
+export default function Lesson() {
+  return (
+    <Suspense fallback={<div className="p-10">جاري تحميل الدرس...</div>}>
+      <LessonContent />
+    </Suspense>
   );
 }
